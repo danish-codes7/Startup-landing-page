@@ -1,14 +1,16 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
 import React, { useRef } from "react";
 
 const HeroSection = () => {
+  gsap.registerPlugin(ScrollTrigger);
 
   const logoRef = useRef(null);
 
   const navRef = useRef(null);
 
- const leftRef = useRef(null);
+  const leftRef = useRef(null);
 
   const rightRef = useRef(null);
 
@@ -20,21 +22,26 @@ const HeroSection = () => {
     const tl = gsap.timeline();
 
     tl.from(logoRef.current, {
+      y: 300,
       x: 650,
-      delay:0.5,
-      color:"black",
-      scale:2,
+      delay: 0.8,
+      color: "black",
+      scale: 5,
       duration: 1,
       ease: "expo.out",
     });
 
-    tl.from(navRef.current, {
-      x: -300,
-      opacity: 0,
-      duration: 1.5,
-      ease: "expo.out",
-      stagger: 0.2,
-    },"<");
+    tl.from(
+      navRef.current,
+      {
+        x: -300,
+        opacity: 0,
+        duration: 1.5,
+        ease: "expo.out",
+        stagger: 0.2,
+      },
+      "<",
+    );
 
     tl.from(
       imgRef.current,
@@ -45,6 +52,19 @@ const HeroSection = () => {
       },
       "<0.3",
     );
+
+    gsap.to(imgRef.current, {
+      xPercent: -90,
+      y: 780,
+      scale: 1.1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "+=90%",
+        scrub: 0.4,
+      },
+    });
 
     tl.from(
       leftRef.current.children,
@@ -82,14 +102,10 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <div className="h-screen w-screen relative bg-[#D7E6EE] ">
+    <div className="hero h-screen w-screen relative rounded-b-4xl bg-[#D7E6EE] ">
       {/* navbar container */}
-      
-      
-      <div
-        
-        className="navbar w-full pt-5 flex items-center justify-between px-10"
-      >
+
+      <div className="navbar w-full pt-5 flex items-center justify-between px-10">
         {/* apple-logo div */}
         <div ref={logoRef} className="logo">
           <i className="ri-apple-fill cursor-pointer text-gray-400 text-2xl"></i>
@@ -111,7 +127,7 @@ const HeroSection = () => {
               <a href="#">Service</a>
             </li>
           </ul>
-           {/* CTA & buttons */}
+          {/* CTA & buttons */}
           <i className="ri-search-line cursor-pointer  text-gray-400 text-2xl"></i>
           <i className="ri-shopping-bag-4-fill cursor-pointer  text-gray-400 text-2xl"></i>
           <button className="p-3 rounded-full cursor-pointer hover:scale-115 transition-all duration-300 bg-black text-white">
@@ -123,7 +139,7 @@ const HeroSection = () => {
       {/* hero section container */}
       <div className="hero-section  w-full flex items-center">
         {/* left-side content */}
-        <div ref={leftRef}  className="left-side mt-20 leading-22  w-[50%]">
+        <div ref={leftRef} className="left-side mt-20 leading-22  w-[50%]">
           <h1 className="text-[220px]  tracking-wide font-bold text-[#ebfaff]">
             Air
           </h1>{" "}
@@ -141,7 +157,7 @@ const HeroSection = () => {
         <div>
           <img
             ref={imgRef}
-            className="absolute top-20 left-110 h-150"
+            className="absolute top-[12%] left-[30%] h-150"
             src="/images/headphone.PNG"
             alt=""
           />
